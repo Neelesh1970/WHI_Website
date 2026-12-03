@@ -3,10 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>World Health Informatics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<style>
+/* Layout: sticky nav, hash views, element orbit as hero */
+:root{--bg:#f6f9f8;--card:#ffffff;--fg:#10243a;--mute:#4a6074;--line:#d8e3e3;--navy:#0b2a4a;--on-navy:#eef6fb;--navy-mute:#b9d0e4;--leaf:#17734a;--mint:#8ce3b6;--tint:#e7f3ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141f;--card:#111f2e;--fg:#e6eef5;--mute:#a3b8ca;--line:#243648;--navy:#06223d;--leaf:#6fd6a4;--tint:#132b2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a141f;--card:#111f2e;--fg:#e6eef5;--mute:#a3b8ca;--line:#243648;--navy:#06223d;--leaf:#6fd6a4;--tint:#132b2a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.6vw,3.3rem)} h2{font-size:clamp(1.7rem,3.4vw,2.4rem)} h3{font-size:1.15rem}
+p{margin:0;max-width:65ch} a{color:var(--leaf)}
+.wrap{max-width:1180px;margin:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.logo b{font:700 1.7rem 'Space Grotesk',sans-serif}.logo span{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{white-space:nowrap;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--fg);font-weight:500;font-size:.92rem}
+nav a[aria-current]{background:var(--navy);color:var(--on-navy)}
+.band{padding-block:64px}.alt{background:var(--tint)}
+.dark{background:var(--navy);color:var(--on-navy)}.dark p,.dark .mute{color:var(--navy-mute)}.dark a:not(.btn){color:var(--mint)}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card p,.mute{color:var(--mute)}.dark .card p{color:var(--mute)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mint)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 .95rem Inter,sans-serif;padding:12px 22px;border-radius:7px;border:1px solid var(--mint);background:var(--mint);color:#06283a;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit}
+:focus-visible{outline:3px solid #e8a317;outline-offset:2px}
+.orbit{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;translate:-50% -50%;width:23%;aspect-ratio:1;border-radius:50%;border:3px solid var(--c);background:#fff;color:#10243a;font:600 clamp(.72rem,2.2vw,.9rem) Inter,sans-serif;cursor:pointer;transition:scale .2s}
+.node:hover{scale:1.07}.node[aria-pressed="true"]{background:var(--c);color:#fff}
+.core{position:absolute;inset:34%;border-radius:50%;background:var(--mint);color:#06283a;display:grid;place-content:center;text-align:center;font:700 clamp(.85rem,2.6vw,1.1rem)/1.2 'Space Grotesk',sans-serif}
+.info{border:1px solid #3d6488;border-radius:10px;padding:18px;min-height:130px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tabs button{font:600 .9rem Inter,sans-serif;padding:10px 16px;border-radius:99px;border:2px solid var(--c,var(--leaf));background:var(--card);color:var(--fg);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--c,var(--leaf));color:#fff;border-color:var(--c,var(--leaf))}
+:root[data-theme="dark"] .tabs button[aria-pressed="true"]{color:#fff}
+.dot{width:42px;height:6px;border-radius:3px;background:var(--c)}
+.big{font:700 2rem 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar i{grid-column:1/-1;display:block;height:12px;border-radius:3px;background:var(--c);width:var(--w);min-width:3px}
+.bar strong{font-variant-numeric:tabular-nums;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0;list-style:none}.chips li{border:1px solid var(--line);border-radius:5px;padding:3px 10px;font-size:.85rem}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:24px;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:6px;padding:12px;font-weight:600}
+.flow li::before{content:counter(s);display:block;font-size:.75rem;color:var(--mute)}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.9rem}
+input,select,textarea{font:inherit;padding:11px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:100%}
+fieldset{border:0;border-bottom:1px solid var(--line);padding:12px 0;margin:0}legend{font-weight:600;float:left;width:100%;margin-bottom:8px}
+fieldset .row{clear:both}fieldset label{flex-direction:row;align-items:center;font-weight:400}fieldset input{width:auto}
+.member{aspect-ratio:1.6;width:min(100%,420px);border-radius:16px;padding:7%;background:linear-gradient(135deg,#0b2a4a,#17734a);color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}
+.small{font-size:.83rem}
+footer{padding-block:36px}
+.tip{clear:both;margin-top:10px;padding:11px 13px;border-radius:7px;border:1px solid;font-size:.9rem;color:var(--fg)}
+.tip.yes{background:var(--tint);border-color:var(--leaf)}.tip.no{background:rgba(232,163,23,.13);border-color:#c98a0b}
+.tip:empty{display:none}
+@media (prefers-reduced-motion:no-preference){.tip{animation:rise .35s ease-out}}
+/* Motion: only for visitors who allow it; content stays visible without it */
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes grow{from{width:0}}
+@keyframes spin{to{stroke-dashoffset:-26}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(140,227,182,.6)}100%{box-shadow:0 0 0 26px rgba(140,227,182,0)}}
+@keyframes pop{from{opacity:0;scale:.4}}
+[data-view]:not([hidden]) .dark .stack>*{animation:rise .7s ease-out backwards}
+.stack>:nth-child(2){animation-delay:.1s!important}.stack>:nth-child(3){animation-delay:.2s!important}.stack>:nth-child(4){animation-delay:.3s!important}.stack>:nth-child(5){animation-delay:.4s!important}
+.orbit circle{animation:spin 3s linear infinite}
+.core{animation:pulse 2.4s ease-out infinite}
+.node{animation:pop .6s ease-out backwards,float 5s ease-in-out infinite}
+.node:nth-of-type(2){animation-delay:0s}.node:nth-of-type(3){animation-delay:.1s,-1s}.node:nth-of-type(4){animation-delay:.2s,-2s}.node:nth-of-type(5){animation-delay:.3s,-3s}.node:nth-of-type(6){animation-delay:.4s,-4s}
+.in{animation:rise .6s ease-out backwards;animation-delay:var(--d,0s)}
+.bar.in i{animation:grow 1.2s ease-out backwards;animation-delay:.2s}
+.swap{animation:rise .4s ease-out}
+.card,.flow li{transition:translate .25s,box-shadow .25s}
+.card:hover,.flow li:hover{translate:0 -5px;box-shadow:0 12px 26px rgba(8,30,55,.16)}
+.btn,.tabs button,nav a{transition:translate .2s,background-color .2s,color .2s}
+.btn:hover,.tabs button:hover{translate:0 -2px}
+.member{transition:rotate .35s,scale .35s}.member:hover{rotate:-2deg;scale:1.03}
+}
+</style>
 
 </head>
 <body>
@@ -83,6 +169,66 @@
 
 <footer class="dark"><div class="wrap stack"><b>WHI · World Health Informatics</b><p class="small">An independent initiative. Not a Government of India website and not affiliated with the World Health Organization.</p><p class="small">Further reading: <a href="https://www.who.int/health-topics/digital-health">WHO Digital Health</a> · <a href="https://nhsrcindia.org/health-informatics">NHSRC Health Informatics</a></p></div></footer>
 
-<script src="script.js"></script>
+<script>
+const $=i=>document.getElementById(i), h=(i,a)=>$(i).innerHTML=a.join('');
+const TIPS=[
+[["Great habit! You can plan outdoor time for cleaner hours and protect your lungs.","Checking the air quality index helps you choose safer times for exercise and outings, especially for children, older people and anyone with breathing trouble. Try a weather or air quality app each morning."],
+["Well done! Good airflow helps keep cooking smoke from building up at home.","Ventilation helps clear smoke and fumes, so your family breathes easier. Open a window or use an exhaust fan or chimney while cooking."],
+["Excellent! You are helping keep the air cleaner for your whole neighbourhood.","Not burning waste cuts harmful smoke near homes. Separate your waste and use municipal collection or composting."]],
+[["Great choice! Tested or treated water lowers the risk of water-borne illness.","Testing or treating water helps protect your family from germs and contaminants. Ask a local water testing lab, or use a treatment method suited to your water."],
+["Well done! Covered storage helps keep your water clean.","A cover keeps out dust, insects and dirt, and helps prevent mosquito breeding. Use a clean container with a tight lid."],
+["Fantastic! You are saving water for your home and community.","Harvesting or reusing water eases pressure on supplies and can lower water use. Start small, such as using vegetable rinse water for plants."]],
+[["Great work! Knowing your soil helps you feed it what it actually needs.","A soil test shows nutrient levels and pH, which can save money on fertiliser and support better growth. Contact a nearby soil testing laboratory."],
+["Excellent! Organic matter helps soil stay fertile and hold water.","Compost improves soil structure, holds moisture and puts kitchen and garden waste to good use. Try a small compost bin."],
+["Well done! Rotation helps keep soil balanced and breaks pest cycles.","Rotating crops helps avoid draining the same nutrients and reduces pest and disease build-up. Plant a different family of crop next season."]],
+[["Great care! Early checks help you stop problems before they spread.","Regular inspection catches pests and disease early, when they are easier and cheaper to manage. Look under leaves once a week."],
+["Well done! Following the label protects you, your food and helpful insects.","Label directions give the safe dose, protective gear and waiting time before harvest. Read them before every use."],
+["Good habit! Clean produce means a safer plate.","Washing helps remove dirt, many germs and some surface residue. Rinse fruit and vegetables under clean running water."]],
+[["Excellent! Vaccination helps protect your animals and those around them.","Timely vaccines help prevent serious disease and outbreaks, and protect farm income. Ask a vet for a schedule."],
+["Wonderful! Clean water and shelter support healthy, comfortable animals.","Clean water and shelter reduce illness and heat or cold stress. Refresh water daily and provide a dry, shaded space."],
+["Great responsibility! Early reporting helps contain disease quickly.","Telling a vet early gives animals a better chance of recovery and helps stop spread to other animals and sometimes people."]]];
+const E=[
+['Air','#1769b0','Air quality links to exposure and respiratory risk. IQAir’s 2025 report ranked India sixth most polluted country, with Loni (Uttar Pradesh) the most polluted city.',['Do you check your local air quality index?','Is your cooking space well ventilated?','Do you avoid burning waste near your home?']],
+['Water','#0b7a80','India has about 18% of the world’s population and 4% of its water resources (NITI Aayog), so water stress is high.',['Is your drinking water tested or treated?','Is water stored in covered containers?','Do you harvest or reuse water?']],
+['Soil','#8a5a2b','A little over half of India’s soil is affected by some degree of degradation, driven by extractive farming, heavy chemical use and poor irrigation.',['Has your soil been tested in the past year?','Do you use compost or organic matter?','Do you rotate crops or plants?']],
+['Plant','#2e7d32','Plants provide over 80% of the food people eat. Pests and disease threaten food supply and safety.',['Do you inspect plants regularly for disease?','Do you follow label directions for pesticides?','Do you wash produce before eating?']],
+['Animal','#a35f00','Veterinary testing and treatment infrastructure is stretched. The WHI presentation cites 256 state laboratories and 56 veterinary college laboratories, among others.',['Are your animals vaccinated on schedule?','Do they have clean water and shelter?','Do you report unusual illness to a vet?']]];
+const pos=[[50,14],[84,39],[71,79],[29,79],[16,39]];
+E.forEach((e,i)=>{const b=document.createElement('button');b.className='node';b.textContent=e[0];b.style.cssText=`left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${e[1]}`;b.onclick=()=>orb(i);$('orbit').append(b)});
+function orb(i){requestAnimationFrame(()=>replay($('info'),'swap'));document.querySelectorAll('.node').forEach((n,j)=>n.setAttribute('aria-pressed',i==j));h('info',[`<h3>${E[i][0]} health</h3><p>${E[i][2]}</p>`])}
+h('etabs',E.map((e,i)=>`<button type="button" style="--c:${e[1]}" data-i="${i}">${e[0]} health</button>`));
+function el(i){cur=i;requestAnimationFrame(()=>replay($('edetail'),'swap'));const e=E[i];[...$('etabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));h('edetail',[`<div class="dot" style="--c:${e[1]}"></div><h2>${e[0]} health</h2><p>${e[2]}</p><p class="small">Background as summarised in the WHI presentation${i?'':', with air figures updated from <a href="https://thewire.in/environment/a-2025-world-air-quality-report-lists-india-as-the-sixth-most-polluted-country">The Wire’s report</a>'}.</p>`]);h('quiz',e[3].map((q,k)=>`<fieldset><legend>${q}</legend><div class="row">${['Yes','No'].map(a=>`<label><input type="radio" id="q${k}${a}" name="q${k}" value="${a}">${a}</label>`).join('')}</div><div class="tip" id="tip${k}" aria-live="polite"></div></fieldset>`));$('score').textContent=''}
+$('etabs').onclick=ev=>{const b=ev.target.closest('button');if(b)el(+b.dataset.i)};
+let cur=0;
+$('quiz').onchange=ev=>{const r=ev.target,k=+r.name.slice(1),yes=r.value=='Yes',t=$('tip'+k);t.className='tip '+(yes?'yes':'no');t.innerHTML=`<strong>${yes?'✓ ':'Why it helps: '}</strong>${TIPS[cur][k][yes?0:1]}`;
+const a=[...$('quiz').querySelectorAll(':checked')],y=a.filter(x=>x.value=='Yes').length;$('score').textContent=a.length<3?'':y==3?'Wonderful, you follow all three healthy habits!':y?'Good start! Try one more habit this week.':'Every journey starts with one step. Pick one habit to try this week.'};
+$('quiz').onsubmit=e=>e.preventDefault();
+h('ideas',[['One shared platform','Industries, patent holders, start-ups and solution providers with a common cause.'],['Determinants research','Study of environment, economy, food, education, healthcare and population data.'],['Global participation','Open to every country through voluntary donation.'],['Events and activities','Programmes that promote the health of ecosystem elements.'],['Weekly e-publication and channel','Scholars and scientists sharing information and solutions.'],['100-question surveys','A questionnaire for each element to collect and analyse data.'],['Leaders on one platform','Department heads and state and district representatives working against ecosystem threats.']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`));
+h('flow',['Data integration','AI and risk intelligence','Targeted screening','Diagnostics','Health information exchange','Clinical referral','Treatment','Long-term follow-up','Population health intelligence'].map(x=>`<li>${x}</li>`));
+const M=[['Air health','#1769b0',3759,'Environment, Forest & Climate Change',['CPCB','CAQM','National Clean Air Programme','State Pollution Control Boards','ICMR','NCDC'],['Air quality','Exposure','Risk'],['Environmental Science','Environmental Engineering','Atmospheric Science','Climate Science','Meteorology','Public Health','Epidemiology']],
+['Water health','#0b8a90',94808,'Jal Shakti',['Jal Jeevan Mission','Swachh Bharat Mission Grameen','NMCG','CGWB','CWC','Water quality labs'],['Water quality','Contamination','Exposure'],['Water Resources','Hydrology','Hydrogeology','Sanitation','Water Quality','Civil Engineering','Geology']],
+['Food & nutrition health','#3b8a2e',140529,'Agriculture & Farmers Welfare',['ICAR','FSSAI','Food Processing','Consumer Affairs','ICMR','Women & Child Development','Agricultural universities'],['Food safety','Nutrition','Dietary risk'],['Agriculture','Food Technology','Nutrition','Dietetics','Biotechnology','Veterinary','Fisheries','Horticulture']],
+['Built environment & urban health','#c76a14',85522,'Housing & Urban Affairs',['NIUA','NUDM','AMRUT 2.0','SBM Urban','PMAY Urban','Urban local bodies'],['Housing','Sanitation','Waste','Heat','Mobility','Exposure'],['Architecture','Urban Planning','Urban Design','Civil Engineering','Waste Management','GIS','Urban Data']],
+['Human health','#bd2f45',106530,'Health & Family Welfare',['NHM','NCDC','ICMR','DHR','ABDM','PM-ABHIM','Ayushman Arogya Mandirs','AIIMS'],['Risk','Screening','Diagnostics','Referral','Treatment','Follow-up'],['Medicine','Public Health','Nursing','Pharmacy','Allied Health','Medical Technology','Health Informatics']]];
+const li=a=>`<ul class="chips">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`, c=m=>`<div class="card"><div class="dot" style="--c:${m[1]}"></div><h3>${m[0]}</h3>`;
+h('bars',[...M].sort((a,b)=>b[2]-a[2]).map(m=>`<div class="bar" style="--c:${m[1]};--w:${m[2]/140529*100}%"><span>${m[3]}</span><strong>₹${m[2].toLocaleString('en-IN')} Cr</strong><i></i></div>`));
+h('mins',M.map(m=>`${c(m)}<p>Ministry of ${m[3]}</p>${li(m[4])}</div>`));
+h('chain',M.map(m=>`${c(m)}<p>${m[5].join(' → ')}</p></div>`));
+h('disc',M.map(m=>`${c(m)}${li(m[6])}</div>`));
+h('stats',[['1,301','Universities: 57 central, 523 state, 161 deemed, 560 private'],['4.50 crore','Higher education students'],['1.02 crore','STEM students'],['17.32 lakh','Higher education faculty'],['839','Medical colleges in the 2026-27 MBBS seat matrix'],['1,40,664','MBBS seats, 2026-27'],['~595','Undergraduate architecture institutions']].map(s=>`<div class="card"><div class="big">${s[0]}</div><p>${s[1]}</p></div>`));
+const card=()=>{$('cn').textContent=$('nm').value||'Member name';$('ct').textContent=$('ty').value};
+$('jf').oninput=card;
+$('jf').onsubmit=e=>{e.preventDefault();const t=`Hello WHI,\nName: ${$('nm').value}\nJoining as: ${$('ty').value}\nCountry: ${$('co').value}\n${$('ms').value}`;$('txt').value=t;$('wa').href='https://wa.me/918380078231?text='+encodeURIComponent(t);$('out').hidden=false;$('st').textContent='Your message is ready. It has not been sent yet.'};
+$('copy').onclick=()=>{const f=()=>{$('txt').select();$('st').textContent='Message selected. Copy it with your keyboard or menu.'};navigator.clipboard?navigator.clipboard.writeText($('txt').value).then(()=>$('st').textContent='Message copied.',f):f()};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const replay=(n,c)=>{n.classList.remove(c);void n.offsetWidth;n.classList.add(c)};
+function count(n){const t=n.dataset.t||(n.dataset.t=n.textContent),m=t.match(/[\d,.]+/);if(!m||still)return;const end=parseFloat(m[0].replace(/,/g,'')),dec=(m[0].split('.')[1]||'').length,t0=performance.now();
+(function step(now){const p=Math.min(1,Math.max(0,(now-t0)/1200));n.textContent=p<1?t.replace(m[0],(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec})):t;if(p<1)requestAnimationFrame(step)})(t0)}
+const io=window.IntersectionObserver&&new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const n=e.target;n.style.setProperty('--d',(k++%6)*.08+'s');n.classList.add('in');n.querySelectorAll('.big:not(#cn)').forEach(count);io.unobserve(n)})},{threshold:.15});
+function reveal(){if(!io)return;document.querySelectorAll('[data-view]:not([hidden]) :is(.card,.flow li,.bar,.band h2)').forEach(n=>{n.classList.remove('in');io.unobserve(n);io.observe(n)})}
+document.addEventListener('animationend',e=>{if(e.animationName=='rise')e.target.classList.remove('in','swap')});
+function route(){let v=location.hash.slice(1);const all=[...document.querySelectorAll('[data-view]')];if(!all.some(s=>s.dataset.view==v))v='home';all.forEach(s=>s.hidden=s.dataset.view!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo({top:0,behavior:'instant'});reveal()}
+addEventListener('hashchange',route);orb(0);el(0);route();
+</script>
 </body>
 </html>
